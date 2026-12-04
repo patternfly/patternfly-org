@@ -68,6 +68,14 @@ const ContrastModeGroupLabel = () => {
   );
 };
 
+const DensityGroupLabel = () => {
+  return (
+    <div className="pf-v6-c-menu__group-title" id="theme-selector-density-title">
+      Density
+    </div>
+  );
+};
+
 export const ThemeSelector = ({ id }) => {
   const { mode: themeVariant, setMode: setThemeVariant, modes: themeVariantModes } = useTheme(THEME_TYPES.THEME_VARIANT);
   const { mode: themeMode, setMode: setThemeMode, modes: colorModes } = useTheme(THEME_TYPES.COLOR);
@@ -76,6 +84,11 @@ export const ThemeSelector = ({ id }) => {
     setMode: setContrastMode,
     modes: contrastModes
   } = useTheme(THEME_TYPES.CONTRAST);
+  const {
+    mode: densityMode,
+    setMode: setDensityMode,
+    modes: densityModes
+  } = useTheme(THEME_TYPES.DENSITY);
   const [isThemeSelectOpen, setIsThemeSelectOpen] = useState(false);
 
   const handleThemeVariantChange = (evt) => {
@@ -88,6 +101,10 @@ export const ThemeSelector = ({ id }) => {
 
   const handleContrastModeChange = (evt) => {
     setContrastMode(evt.currentTarget.id);
+  };
+
+  const handleDensityModeChange = (evt) => {
+    setDensityMode(evt.currentTarget.id);
   };
 
   const getThemeDisplayText = (mode) => {
@@ -214,6 +231,33 @@ export const ThemeSelector = ({ id }) => {
                 buttonId={contrastModes.GLASS}
                 isSelected={contrastMode === contrastModes.GLASS}
                 onChange={handleContrastModeChange}
+              />
+            </ToggleGroup>
+          </MenuSearchInput>
+        </MenuSearch>
+      </SelectGroup>
+      <Divider />
+      <SelectGroup label={DensityGroupLabel}>
+        <MenuSearch>
+          <MenuSearchInput>
+            <ToggleGroup aria-labelledby="theme-selector-density-title">
+              <ToggleGroupItem
+                text="Default"
+                buttonId={densityModes.DEFAULT}
+                isSelected={densityMode === densityModes.DEFAULT}
+                onChange={handleDensityModeChange}
+              />
+              <ToggleGroupItem
+                text="Compact"
+                buttonId={densityModes.COMPACT}
+                isSelected={densityMode === densityModes.COMPACT}
+                onChange={handleDensityModeChange}
+              />
+              <ToggleGroupItem
+                text="Spacious"
+                buttonId={densityModes.SPACIOUS}
+                isSelected={densityMode === densityModes.SPACIOUS}
+                onChange={handleDensityModeChange}
               />
             </ToggleGroup>
           </MenuSearchInput>
