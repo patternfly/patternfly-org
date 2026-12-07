@@ -39,6 +39,7 @@ const HeaderTools = ({
   hasVersionSwitcher,
   algolia,
   hasThemeSwitcher,
+  hasDensitySwitcher,
   hasRTLSwitcher,
   topNavItems,
   isRTL,
@@ -118,7 +119,7 @@ const HeaderTools = ({
               <GithubIcon />
             </Button>
           </ToolbarItem>
-          {hasThemeSwitcher && (
+          {(hasThemeSwitcher || hasDensitySwitcher) && (
             <ToolbarItem>
               <ThemeSelector id="ws-theme-select" />
             </ToolbarItem>
@@ -278,6 +279,7 @@ export const SideNavLayout = ({ children, groupedRoutes, navOpen: navOpenProp })
   const hasGdprBanner = process.env.hasGdprBanner;
   const hasVersionSwitcher = process.env.hasVersionSwitcher;
   const hasThemeSwitcher = process.env.hasThemeSwitcher;
+  const hasDensitySwitcher = process.env.hasDensitySwitcher;
   const hasRTLSwitcher = process.env.hasRTLSwitcher;
   const sideNavItems = process.env.sideNavItems;
   const topNavItems = process.env.topNavItems;
@@ -392,12 +394,13 @@ export const SideNavLayout = ({ children, groupedRoutes, navOpen: navOpenProp })
         </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
-        {(algolia || hasVersionSwitcher) && (
+        {(algolia || hasVersionSwitcher || hasDensitySwitcher) && (
           <HeaderTools
             versions={versions}
             algolia={algolia}
             hasVersionSwitcher={hasVersionSwitcher}
             hasThemeSwitcher={hasThemeSwitcher}
+            hasDensitySwitcher={hasDensitySwitcher}
             hasRTLSwitcher={hasRTLSwitcher}
             topNavItems={topNavItems}
             isRTL={isRTL}

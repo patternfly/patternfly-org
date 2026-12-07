@@ -107,6 +107,8 @@ export const Example = ({
   children,
   // Show dark theme switcher on full page examples
   hasThemeSwitcher = process.env.hasThemeSwitcher,
+  // Show density switcher on full page examples
+  hasDensitySwitcher = process.env.hasDensitySwitcher,
   // Show dark theme switcher on full page examples
   hasRTLSwitcher = process.env.hasRTLSwitcher,
   // Map of relative imports matched to their npm package import path (passed to Codesandbox)
@@ -246,13 +248,13 @@ export const Example = ({
     return (
       <div id={previewId} className={css(className, 'pf-v6-u-h-100')}>
         {livePreview}
-        {(hasThemeSwitcher || hasRTLSwitcher) && (
+        {(hasThemeSwitcher || hasDensitySwitcher || hasRTLSwitcher) && (
           <Flex
             direction={{ default: 'column' }}
             gap={{ default: 'gapSm' }}
             className={css('ws-full-page-utils', 'pf-v6-m-dir-ltr', fullPageUtilsPosition)}
           >
-            {hasThemeSwitcher && <ThemeSelector id="ws-example-theme-select" />}
+            {(hasThemeSwitcher || hasDensitySwitcher) && <ThemeSelector id="ws-example-theme-select" />}
             {hasRTLSwitcher && (
               <Switch
                 id="ws-example-rtl-switch"

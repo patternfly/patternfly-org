@@ -90,6 +90,9 @@ export const ThemeSelector = ({ id }) => {
     modes: densityModes
   } = useTheme(THEME_TYPES.DENSITY);
   const [isThemeSelectOpen, setIsThemeSelectOpen] = useState(false);
+  // Theme and density visibility are controlled independently.
+  const hasThemeSwitcher = process.env.hasThemeSwitcher;
+  const hasDensitySwitcher = process.env.hasDensitySwitcher;
 
   const handleThemeVariantChange = (evt) => {
     setThemeVariant(evt.currentTarget.id);
@@ -115,6 +118,17 @@ export const ThemeSelector = ({ id }) => {
         return 'Dark';
       default:
         return 'System';
+    }
+  };
+
+  const getDensityDisplayText = (mode) => {
+    switch (mode) {
+      case densityModes.COMPACT:
+        return 'Compact';
+      case densityModes.SPACIOUS:
+        return 'Spacious';
+      default:
+        return 'Default';
     }
   };
 
@@ -144,8 +158,12 @@ export const ThemeSelector = ({ id }) => {
           ref={toggleRef}
           onClick={() => setIsThemeSelectOpen(!isThemeSelectOpen)}
           isExpanded={isThemeSelectOpen}
-          icon={<Icon size="lg">{getThemeIcon(themeMode)}</Icon>}
-          aria-label={`Theme selection, current: ${getThemeDisplayText(themeMode)}`}
+          icon={hasThemeSwitcher ? <Icon size="lg">{getThemeIcon(themeMode)}</Icon> : undefined}
+          aria-label={
+            hasThemeSwitcher
+              ? `Theme selection, current: ${getThemeDisplayText(themeMode)}`
+              : `Density selection, current: ${getDensityDisplayText(densityMode)}`
+          }
         />
       )}
       shouldFocusToggleOnSelect
@@ -156,113 +174,119 @@ export const ThemeSelector = ({ id }) => {
         preventOverflow: true
       }}
     >
-      <SelectGroup label={ThemeVariantGroupLabel}>
-        <MenuSearch>
-          <MenuSearchInput>
-            <ToggleGroup aria-labelledby="theme-selector-variant-title">
-              <ToggleGroupItem
-                text="Default"
-                buttonId={themeVariantModes.DEFAULT}
-                isSelected={themeVariant === themeVariantModes.DEFAULT}
-                onChange={handleThemeVariantChange}
-              />
-              <ToggleGroupItem
-                text="Project Felt"
-                buttonId={themeVariantModes.FELT}
-                isSelected={themeVariant === themeVariantModes.FELT}
-                onChange={handleThemeVariantChange}
-              />
-            </ToggleGroup>
-          </MenuSearchInput>
-        </MenuSearch>
-      </SelectGroup>
-      <Divider />
-      <SelectGroup label={ColorSchemeGroupLabel}>
-        <MenuSearch>
-          <MenuSearchInput>
-            <ToggleGroup aria-labelledby="theme-selector-color-scheme-title">
-              <ToggleGroupItem
-                text="System"
-                buttonId={colorModes.SYSTEM}
-                isSelected={themeMode === colorModes.SYSTEM}
-                onChange={handleThemeChange}
-              />
-              <ToggleGroupItem
-                text="Light"
-                buttonId={colorModes.LIGHT}
-                isSelected={themeMode === colorModes.LIGHT}
-                onChange={handleThemeChange}
-              />
-              <ToggleGroupItem
-                text="Dark"
-                buttonId={colorModes.DARK}
-                isSelected={themeMode === colorModes.DARK}
-                onChange={handleThemeChange}
-              />
-            </ToggleGroup>
-          </MenuSearchInput>
-        </MenuSearch>
-      </SelectGroup>
-      <Divider />
-      <SelectGroup label={ContrastModeGroupLabel}>
-        <MenuSearch>
-          <MenuSearchInput>
-            <ToggleGroup aria-labelledby="theme-selector-contrast-title">
-              <ToggleGroupItem
-                text="System"
-                buttonId={contrastModes.SYSTEM}
-                isSelected={contrastMode === contrastModes.SYSTEM}
-                onChange={handleContrastModeChange}
-              />
-              <ToggleGroupItem
-                text="Default"
-                buttonId={contrastModes.DEFAULT}
-                isSelected={contrastMode === contrastModes.DEFAULT}
-                onChange={handleContrastModeChange}
-              />
-              <ToggleGroupItem
-                text="High contrast"
-                buttonId={contrastModes.HIGH_CONTRAST}
-                isSelected={contrastMode === contrastModes.HIGH_CONTRAST}
-                onChange={handleContrastModeChange}
-              />
-              <ToggleGroupItem
-                text="Glass"
-                buttonId={contrastModes.GLASS}
-                isSelected={contrastMode === contrastModes.GLASS}
-                onChange={handleContrastModeChange}
-              />
-            </ToggleGroup>
-          </MenuSearchInput>
-        </MenuSearch>
-      </SelectGroup>
-      <Divider />
-      <SelectGroup label={DensityGroupLabel}>
-        <MenuSearch>
-          <MenuSearchInput>
-            <ToggleGroup aria-labelledby="theme-selector-density-title">
-              <ToggleGroupItem
-                text="Default"
-                buttonId={densityModes.DEFAULT}
-                isSelected={densityMode === densityModes.DEFAULT}
-                onChange={handleDensityModeChange}
-              />
-              <ToggleGroupItem
-                text="Compact"
-                buttonId={densityModes.COMPACT}
-                isSelected={densityMode === densityModes.COMPACT}
-                onChange={handleDensityModeChange}
-              />
-              <ToggleGroupItem
-                text="Spacious"
-                buttonId={densityModes.SPACIOUS}
-                isSelected={densityMode === densityModes.SPACIOUS}
-                onChange={handleDensityModeChange}
-              />
-            </ToggleGroup>
-          </MenuSearchInput>
-        </MenuSearch>
-      </SelectGroup>
+      {hasThemeSwitcher && (
+        <>
+          <SelectGroup label={ThemeVariantGroupLabel}>
+            <MenuSearch>
+              <MenuSearchInput>
+                <ToggleGroup aria-labelledby="theme-selector-variant-title">
+                  <ToggleGroupItem
+                    text="Default"
+                    buttonId={themeVariantModes.DEFAULT}
+                    isSelected={themeVariant === themeVariantModes.DEFAULT}
+                    onChange={handleThemeVariantChange}
+                  />
+                  <ToggleGroupItem
+                    text="Project Felt"
+                    buttonId={themeVariantModes.FELT}
+                    isSelected={themeVariant === themeVariantModes.FELT}
+                    onChange={handleThemeVariantChange}
+                  />
+                </ToggleGroup>
+              </MenuSearchInput>
+            </MenuSearch>
+          </SelectGroup>
+          <Divider />
+          <SelectGroup label={ColorSchemeGroupLabel}>
+            <MenuSearch>
+              <MenuSearchInput>
+                <ToggleGroup aria-labelledby="theme-selector-color-scheme-title">
+                  <ToggleGroupItem
+                    text="System"
+                    buttonId={colorModes.SYSTEM}
+                    isSelected={themeMode === colorModes.SYSTEM}
+                    onChange={handleThemeChange}
+                  />
+                  <ToggleGroupItem
+                    text="Light"
+                    buttonId={colorModes.LIGHT}
+                    isSelected={themeMode === colorModes.LIGHT}
+                    onChange={handleThemeChange}
+                  />
+                  <ToggleGroupItem
+                    text="Dark"
+                    buttonId={colorModes.DARK}
+                    isSelected={themeMode === colorModes.DARK}
+                    onChange={handleThemeChange}
+                  />
+                </ToggleGroup>
+              </MenuSearchInput>
+            </MenuSearch>
+          </SelectGroup>
+          <Divider />
+          <SelectGroup label={ContrastModeGroupLabel}>
+            <MenuSearch>
+              <MenuSearchInput>
+                <ToggleGroup aria-labelledby="theme-selector-contrast-title">
+                  <ToggleGroupItem
+                    text="System"
+                    buttonId={contrastModes.SYSTEM}
+                    isSelected={contrastMode === contrastModes.SYSTEM}
+                    onChange={handleContrastModeChange}
+                  />
+                  <ToggleGroupItem
+                    text="Default"
+                    buttonId={contrastModes.DEFAULT}
+                    isSelected={contrastMode === contrastModes.DEFAULT}
+                    onChange={handleContrastModeChange}
+                  />
+                  <ToggleGroupItem
+                    text="High contrast"
+                    buttonId={contrastModes.HIGH_CONTRAST}
+                    isSelected={contrastMode === contrastModes.HIGH_CONTRAST}
+                    onChange={handleContrastModeChange}
+                  />
+                  <ToggleGroupItem
+                    text="Glass"
+                    buttonId={contrastModes.GLASS}
+                    isSelected={contrastMode === contrastModes.GLASS}
+                    onChange={handleContrastModeChange}
+                  />
+                </ToggleGroup>
+              </MenuSearchInput>
+            </MenuSearch>
+          </SelectGroup>
+          {hasDensitySwitcher && <Divider />}
+        </>
+      )}
+      {hasDensitySwitcher && (
+        <SelectGroup label={DensityGroupLabel}>
+          <MenuSearch>
+            <MenuSearchInput>
+              <ToggleGroup aria-labelledby="theme-selector-density-title">
+                <ToggleGroupItem
+                  text="Default"
+                  buttonId={densityModes.DEFAULT}
+                  isSelected={densityMode === densityModes.DEFAULT}
+                  onChange={handleDensityModeChange}
+                />
+                <ToggleGroupItem
+                  text="Compact"
+                  buttonId={densityModes.COMPACT}
+                  isSelected={densityMode === densityModes.COMPACT}
+                  onChange={handleDensityModeChange}
+                />
+                <ToggleGroupItem
+                  text="Spacious"
+                  buttonId={densityModes.SPACIOUS}
+                  isSelected={densityMode === densityModes.SPACIOUS}
+                  onChange={handleDensityModeChange}
+                />
+              </ToggleGroup>
+            </MenuSearchInput>
+          </MenuSearch>
+        </SelectGroup>
+      )}
     </Select>
   );
 };
