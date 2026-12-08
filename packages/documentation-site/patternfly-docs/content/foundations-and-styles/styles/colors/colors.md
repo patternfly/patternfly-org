@@ -5,15 +5,16 @@ section: foundations-and-styles
 import { Alert, Grid, GridItem, Banner, Button, Stack } from '@patternfly/react-core';
 import { Table, Caption, Thead, Tr, Th, Tbody, Td } from '@patternfly/react-table';
 import ArrowRightIcon from '@patternfly/react-icons/dist/esm/icons/arrow-right-icon';
-import { ColorSwatch } from './ColorSwatch.js';
-import { ColorFamily } from './ColorFamily.js';
+import { ColorSwatch } from './ColorSwatch.jsx';
+import { ColorFamily } from './ColorFamily.jsx';
 
 # PatternFly's palette
 
 Our color palettes align with <a href="https://www.redhat.com/en/about/brand/standards/color" target="_blank" alt="Red Hat brand colors"> Red Hat's brand colors </a> and are designed to reinforce content and support effective communication across different UI needs. Colors are applied to PatternFly elements using [semantic design tokens.](/foundations-and-styles/design-tokens/overview) This guide offers guidance for color use in some of the most common scenarios, but it does not cover all tokens. Additional color usage information is included in our tokens documentation.
 
 <div>
-<Button component="a" href="/foundations-and-styles/design-tokens/all-design-tokens" variant="link" isInline> View all design tokens <ArrowRightIcon />
+<Button component="a" href="/foundations-and-styles/design-tokens/all-design-tokens" variant="link" isInline>
+View all design tokens <ArrowRightIcon />
 </Button>
 </div>
 
@@ -189,6 +190,8 @@ Status and state colors are indicators that communicate data and actions to user
 [Our accessibility standards](/accessibility/overview#accessibility-standards) are [level AA in the Web Content Accessibility Guidelines 2.2](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.2&currentsidebar=%23col_customize&levels=aaa). To achieve level AA accessibility, your UI contrast ratios must be at or above 4.5:1 for normal text, 3:1 for large text, and 3:1 for graphics and other UI components. Additionally, on hover, link text color should have ample contrast from both the background color and the default state link color.
 
 To check the contrast between background and text colors, use a <a href="https://color.a11y.com/?wc3" target="_blank" className="pf-m-link">WCAG AA-compliance tool.</a>
+
+Beyond our standard contrast ratio, we support a high contrast and a glass contrast mode, as documented in our [theming guidelines](/foundations-and-styles/theming#contrast-modes).
 
 ## Color families 
 Our color palettes are organized into "families" that contain different shades of the same hue. In the following families, you can expand each color to see related tokens.

@@ -12,7 +12,7 @@ An expandable section has two main elements.
 ![Elements of an expandable section.](./img/exp-sect-elements.svg)
 </div>
 
-1. **Toggle (fa-angle-right):** Indicates whether the section is expanded or collapsed.
+1. **Toggle:** Indicates whether the section is collapsed (rh-micron-caret-down) or expanded (rh-micron-caret-up).
 2. **Toggle text:** Informs the user what will be shown when the component is expanded.
 
 ## Usage
@@ -58,4 +58,6 @@ We recommend using dynamic toggle text for an expandable section, which will upd
 ![Example of an expandable section in a documentation page.](./img/exp-sect-docs-page.svg)
 </div>
 
-For more information regarding accessibility, visit the [expandable section accessibility tab](/components/expandable-section/accessibility).
+## Accessibility
+
+For more information regarding accessibility, visit the [expandable section accessibility](/components/expandable-section/accessibility) tab.

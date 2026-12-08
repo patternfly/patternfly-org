@@ -23,6 +23,32 @@ import { capitalize, getTitle, slugger, trackEvent } from '../helpers';
 import './mdx.css';
 import { convertToReactComponent } from '@patternfly/ast-helpers';
 import { FunctionsTable } from '../components/functionsTable/functionsTable';
+import { useIsStuck } from '../hooks/useIsStuck';
+
+const StickyTabs = React.memo(({ sourceKeys, tabNames, activeSource, path }) => {
+  const isStickyStuck = useIsStuck('ws-sticky-nav-tabs');
+
+  return (
+    <PageSection id="ws-sticky-nav-tabs" stickyBase="top" isStickyStuck={isStickyStuck} type="tabs">
+      <div className="pf-v6-c-tabs pf-m-page-insets">
+        <ul className="pf-v6-c-tabs__list">
+          {sourceKeys.map((source, index) => (
+            <li
+              key={source}
+              className={css('pf-v6-c-tabs__item', activeSource === source && 'pf-m-current')}
+              onClick={() => trackEvent('tab_click', 'click_event', source.toUpperCase())}
+            >
+              <Link className="pf-v6-c-tabs__link" to={`${path}${index === 0 ? '' : '/' + source}`}>
+                {tabNames[source]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </PageSection>
+  );
+});
+StickyTabs.displayName = 'StickyTabs';
 
 const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
   const {
@@ -42,10 +68,10 @@ const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
     toc.push({ text: propsTitle });
     toc.push(propComponents.map((propComponent) => ({ text: propComponent.name })));
   }
-  if (cssVarsTitle && !toc.find((item) => item.text === cssVarsTitle)) {
+  if (source === 'css-variables' && cssVarsTitle && !toc.find((item) => item.text === cssVarsTitle)) {
     toc.push({ text: cssVarsTitle });
     if (cssPrefix.length > 1) {
-      toc.push(cssPrefix.map((cssPrefix) => ({ text: `Prefixed with '${cssPrefix}'` })));
+      toc.push(cssPrefix.map((prefix) => ({ text: `Prefixed with '${prefix}'` })));
     }
   }
   // We don't add `id`s in anchor-header.js for items where id === slugger(text)
@@ -60,8 +86,6 @@ const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
     };
     ensureID(toc);
   }
-
-  const isComponentCodeDocs = ['react', 'react-demos', 'html', 'html-demos', 'react-templates'].includes(source);
 
   const InlineAlerts = (optIn ||
     beta ||
@@ -108,22 +132,25 @@ const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
   );
   // Create dynamic component for @reach/router
   const ChildComponent = () => (
-    <div className={source !== 'landing-pages' ? 'pf-v6-l-flex pf-v6-m-column pf-m-nowrap-on-2xl' : ''}>
+    <div
+      className={source !== 'landing-pages' ? 'pf-v6-l-flex pf-v6-m-column pf-m-nowrap-on-2xl' : ''}
+      data-content-source={source}
+    >
       {toc.length > 1 && <TableOfContents items={toc} />}
-      <Stack hasGutter className={(source !== 'landing-pages' && 'ws-example-page-wrapper')}>
+      <Stack hasGutter className={source !== 'landing-pages' && 'ws-example-page-wrapper'}>
         {InlineAlerts}
-        <Component />
-        {functionDocumentation.length > 0 && (
+        {source !== 'css-variables' && <Component />}
+        {source !== 'css-variables' && functionDocumentation.length > 0 && (
           <StackItem>
-            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2" id="functions">
+            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2 ws-stack-section-heading" id="functions">
               Functions
             </AutoLinkHeader>
             <FunctionsTable functionDescriptions={functionDocumentation} />
           </StackItem>
         )}
-        {propsTitle && (
+        {source !== 'css-variables' && propsTitle && (
           <StackItem>
-            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2" id="props">
+            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2 ws-stack-section-heading" id="props">
               {propsTitle}
             </AutoLinkHeader>
             {propComponents.map((component) => (
@@ -137,9 +164,9 @@ const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
             ))}
           </StackItem>
         )}
-        {cssPrefix.length > 0 && (
+        {source === 'css-variables' && cssPrefix.length > 0 && (
           <StackItem>
-            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2" id="css-variables">
+            <AutoLinkHeader headingLevel="h2" className="pf-v6-c-content--h2 ws-stack-section-heading" id="css-variables">
               {cssVarsTitle}
             </AutoLinkHeader>
             {cssPrefix.map((prefix, index) => (
@@ -167,6 +194,7 @@ const MDXChildTemplate = ({ Component, source, toc = [], index = 0, id }) => {
 };
 
 export const MDXTemplate = ({ title, sources = [], path, id, componentsData }) => {
+
   const hasFeedbackButton = process.env.hasFeedbackButton;
   const isDeprecated =
     sources.some((source) => source.source === 'react-deprecated' || source.source === 'html-deprecated') &&
@@ -307,24 +335,7 @@ export const MDXTemplate = ({ title, sources = [], path, id, componentsData }) =
           </Content>
         </PageSection>
         {showTabs && (
-          <PageSection id="ws-sticky-nav-tabs" stickyOnBreakpoint={{ default: 'top' }} type="tabs">
-            <div className="pf-v6-c-tabs pf-m-page-insets pf-m-no-border-bottom">
-              <ul className="pf-v6-c-tabs__list">
-                {sourceKeys.map((source, index) => (
-                  <li
-                    key={source}
-                    className={css('pf-v6-c-tabs__item', activeSource === source && 'pf-m-current')}
-                    // Send clicked tab name for analytics
-                    onClick={() => trackEvent('tab_click', 'click_event', source.toUpperCase())}
-                  >
-                    <Link className="pf-v6-c-tabs__link" to={`${path}${index === 0 ? '' : '/' + source}`}>
-                      {tabNames[source]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </PageSection>
+          <StickyTabs sourceKeys={sourceKeys} tabNames={tabNames} activeSource={activeSource} path={path} />
         )}
         <PageSection id="main-content" isFilled className="pf-m-light-100">
           {isSinglePage && <MDXChildTemplate {...sources[0]} id={id} />}
