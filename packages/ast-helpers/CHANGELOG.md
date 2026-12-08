@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.4.0-alpha.435 (2026-12-08)
+
+
+### Features
+
+* **documentation-framework:** add density controls to theme selector ([#5127](https://github.com/patternfly/patternfly-org/issues/5127)) ([5bc24e5](https://github.com/patternfly/patternfly-org/commit/5bc24e5b3c7ec99760386b06ddba0501e0ae2c04))
+
+
+
+
+
 # 1.4.0-alpha.434 (2026-11-17)
 
 **Note:** Version bump only for package @patternfly/ast-helpers
