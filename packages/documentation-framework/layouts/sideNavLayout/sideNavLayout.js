@@ -39,6 +39,7 @@ const HeaderTools = ({
   hasVersionSwitcher,
   algolia,
   hasThemeSwitcher,
+  hasDensitySwitcher,
   hasRTLSwitcher,
   topNavItems,
   isRTL,
@@ -118,7 +119,7 @@ const HeaderTools = ({
               <GithubIcon />
             </Button>
           </ToolbarItem>
-          {hasThemeSwitcher && (
+          {(hasThemeSwitcher || hasDensitySwitcher) && (
             <ToolbarItem>
               <ThemeSelector id="ws-theme-select" />
             </ToolbarItem>
@@ -192,6 +193,33 @@ const HeaderTools = ({
 };
 
 // https://github.com/algolia/autocomplete.js#global-options
+const hitDataByUrl = {};
+let lastAlgoliaQueryID = null;
+
+// DocSearch v2 discards queryID from Algolia responses, so intercept XHR to capture it
+if (typeof XMLHttpRequest !== 'undefined') {
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    this._algoliaUrl = typeof url === 'string' && url.includes('.algolia.') ? url : null;
+    return origOpen.apply(this, arguments);
+  };
+  const origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(body) {
+    if (this._algoliaUrl) {
+      this.addEventListener('load', function() {
+        try {
+          const data = JSON.parse(this.responseText);
+          const result = data.results ? data.results[0] : data;
+          if (result && result.queryID) {
+            lastAlgoliaQueryID = result.queryID;
+          }
+        } catch (e) {}
+      });
+    }
+    return origSend.apply(this, arguments);
+  };
+}
+
 export function attachDocSearch(algolia, inputSelector, timeout) {
   if (window.docsearch) {
     return window.docsearch({
@@ -199,6 +227,40 @@ export function attachDocSearch(algolia, inputSelector, timeout) {
       autocompleteOptions: {
         hint: false,
         appendTo: `.ws-global-search .pf-v6-c-text-input-group`
+      },
+      algoliaOptions: {
+        clickAnalytics: true
+      },
+      transformData: function(hits) {
+        Object.keys(hitDataByUrl).forEach(k => delete hitDataByUrl[k]);
+        hits.forEach((hit, index) => {
+          if (hit.url && hit.objectID) {
+            hitDataByUrl[hit.url] = {
+              objectID: hit.objectID,
+              position: index + 1
+            };
+          }
+        });
+        return hits;
+      },
+      handleSelected: function(input, event, suggestion, datasetNumber, context) {
+        const hitData = hitDataByUrl[suggestion.url];
+        if (!window.__algoliaInsightsDisabled && window.aa && hitData && lastAlgoliaQueryID) {
+          window.aa('clickedObjectIDsAfterSearch', {
+            eventName: 'Search Result Clicked',
+            index: algolia.indexName,
+            queryID: lastAlgoliaQueryID,
+            objectIDs: [hitData.objectID],
+            positions: [hitData.position]
+          });
+        }
+        if (event && (event.metaKey || event.ctrlKey)) {
+          window.open(suggestion.url, '_blank');
+        } else if (event && event.shiftKey) {
+          window.open(suggestion.url);
+        } else {
+          window.location.href = suggestion.url;
+        }
       },
       debug: process.env.NODE_ENV !== 'production',
       ...algolia
@@ -217,6 +279,7 @@ export const SideNavLayout = ({ children, groupedRoutes, navOpen: navOpenProp })
   const hasGdprBanner = process.env.hasGdprBanner;
   const hasVersionSwitcher = process.env.hasVersionSwitcher;
   const hasThemeSwitcher = process.env.hasThemeSwitcher;
+  const hasDensitySwitcher = process.env.hasDensitySwitcher;
   const hasRTLSwitcher = process.env.hasRTLSwitcher;
   const sideNavItems = process.env.sideNavItems;
   const topNavItems = process.env.topNavItems;
@@ -331,12 +394,13 @@ export const SideNavLayout = ({ children, groupedRoutes, navOpen: navOpenProp })
         </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
-        {(algolia || hasVersionSwitcher) && (
+        {(algolia || hasVersionSwitcher || hasDensitySwitcher) && (
           <HeaderTools
             versions={versions}
             algolia={algolia}
             hasVersionSwitcher={hasVersionSwitcher}
             hasThemeSwitcher={hasThemeSwitcher}
+            hasDensitySwitcher={hasDensitySwitcher}
             hasRTLSwitcher={hasRTLSwitcher}
             topNavItems={topNavItems}
             isRTL={isRTL}

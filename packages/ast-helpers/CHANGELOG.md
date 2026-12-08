@@ -3,6 +3,520 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.4.0-alpha.435 (2026-12-08)
+
+
+### Features
+
+* **documentation-framework:** add density controls to theme selector ([#5127](https://github.com/patternfly/patternfly-org/issues/5127)) ([5bc24e5](https://github.com/patternfly/patternfly-org/commit/5bc24e5b3c7ec99760386b06ddba0501e0ae2c04))
+
+
+
+
+
+# 1.4.0-alpha.434 (2026-11-17)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.433 (2026-11-17)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.432 (2026-11-09)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.431 (2026-10-26)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.430 (2026-10-22)
+
+
+### Bug Fixes
+
+* update useIsStuck to useEffect for prerendering, improve sticky tabs ([#5119](https://github.com/patternfly/patternfly-org/issues/5119)) ([bcfef08](https://github.com/patternfly/patternfly-org/commit/bcfef08817e6fad574a1498ce9ad4e9e5e51baa4))
+
+
+
+
+
+# 1.4.0-alpha.429 (2026-10-22)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.428 (2026-10-19)
+
+
+### Bug Fixes
+
+* **docs:** Update featured posts ([#5121](https://github.com/patternfly/patternfly-org/issues/5121)) ([a527ade](https://github.com/patternfly/patternfly-org/commit/a527adee8e72fc514bebb600e5b22da2c7bac17c))
+
+
+
+
+
+# 1.4.0-alpha.427 (2026-10-19)
+
+
+### Features
+
+* **ver:** update to 6.7 release ([#5120](https://github.com/patternfly/patternfly-org/issues/5120)) ([249a739](https://github.com/patternfly/patternfly-org/commit/249a7395676970a909a9c955634b123338f868eb))
+
+
+
+
+
+# 1.4.0-alpha.426 (2026-10-16)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.425 (2026-10-13)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.424 (2026-10-13)
+
+
+### Bug Fixes
+
+* **deps:** Update ChatBot version ([#5116](https://github.com/patternfly/patternfly-org/issues/5116)) ([2a37396](https://github.com/patternfly/patternfly-org/commit/2a37396418d4739b43f623512023d4e4723198e8))
+
+
+
+
+
+# 1.4.0-alpha.423 (2026-10-13)
+
+
+### Bug Fixes
+
+* **docs:** Update featured blog posts ([#5115](https://github.com/patternfly/patternfly-org/issues/5115)) ([ccacb76](https://github.com/patternfly/patternfly-org/commit/ccacb76ebc2be2cd0609128cca37fd5c51b1958f))
+
+
+
+
+
+# 1.4.0-alpha.422 (2026-10-09)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.421 (2026-10-09)
+
+
+### Features
+
+* **ver:** update to 6.7 prereleases ([#5113](https://github.com/patternfly/patternfly-org/issues/5113)) ([ba74419](https://github.com/patternfly/patternfly-org/commit/ba744193c4673bd250f99e789e603e5f29fe3a04))
+
+
+
+
+
+# 1.4.0-alpha.420 (2026-10-06)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.419 (2026-10-05)
+
+
+### Bug Fixes
+
+* update expired Slack invite links ([#5109](https://github.com/patternfly/patternfly-org/issues/5109)) ([0bcc346](https://github.com/patternfly/patternfly-org/commit/0bcc34620c9a735457a67e2396e609944cf30320))
+
+
+
+
+
+# 1.4.0-alpha.418 (2026-10-01)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.417 (2026-09-22)
+
+
+### Features
+
+* **ver:** update to new versions ([#5104](https://github.com/patternfly/patternfly-org/issues/5104)) ([09ed978](https://github.com/patternfly/patternfly-org/commit/09ed978cd28631dfaa4b908157b30f1684f1a82d))
+
+
+
+
+
+# 1.4.0-alpha.416 (2026-09-21)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.415 (2026-09-17)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.414 (2026-09-09)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.413 (2026-09-08)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.412 (2026-09-03)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.411 (2026-09-03)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.410 (2026-09-02)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.409 (2026-09-01)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.408 (2026-08-13)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.407 (2026-08-10)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.406 (2026-08-10)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.405 (2026-08-05)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.404 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.403 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.402 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.401 (2026-08-03)
+
+
+### Features
+
+* **misc:** separate CSSVariables into its own tab ([#5046](https://github.com/patternfly/patternfly-org/issues/5046)) ([0ecb4d3](https://github.com/patternfly/patternfly-org/commit/0ecb4d34d9f8100c1088936b765f98ecca9b94b6))
+
+
+
+
+
+# 1.4.0-alpha.400 (2026-08-03)
+
+
+### Features
+
+* **ver:** bump PatternFly packages to 6.6.1 and fix export issue with Astro build. ([#5093](https://github.com/patternfly/patternfly-org/issues/5093)) ([89523fb](https://github.com/patternfly/patternfly-org/commit/89523fb9d16968340f89be200985c74b2d1a1214))
+
+
+
+
+
+# 1.4.0-alpha.399 (2026-08-03)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.398 (2026-07-31)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.397 (2026-07-28)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.396 (2026-07-27)
+
+
+### Bug Fixes
+
+* **nav:** close sidebar on mobile breakpoint ([#5087](https://github.com/patternfly/patternfly-org/issues/5087)) ([75b6042](https://github.com/patternfly/patternfly-org/commit/75b6042db3183f752f64b83a52ab1818d70c261d))
+
+
+
+
+
+# 1.4.0-alpha.395 (2026-07-27)
+
+
+### Bug Fixes
+
+* keep examples from pushing jump links off screen ([#5085](https://github.com/patternfly/patternfly-org/issues/5085)) ([0043ada](https://github.com/patternfly/patternfly-org/commit/0043adad446e627141d0938bb33253d5e66e0470))
+
+
+
+
+
+# 1.4.0-alpha.394 (2026-07-22)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.393 (2026-07-15)
+
+
+### Bug Fixes
+
+* **docs-framework:** let examples shrink to fit window width ([#5075](https://github.com/patternfly/patternfly-org/issues/5075)) ([5bbd5ef](https://github.com/patternfly/patternfly-org/commit/5bbd5ef45ef49ed1d823bbc4637775945bdab3f4))
+
+
+
+
+
+# 1.4.0-alpha.392 (2026-07-02)
+
+
+### Features
+
+* **ver:** bump to chatbot 6.7.1 ([#5057](https://github.com/patternfly/patternfly-org/issues/5057)) ([c20b899](https://github.com/patternfly/patternfly-org/commit/c20b899f046a73bf317234304c5c743873bfcd65))
+
+
+
+
+
+# 1.4.0-alpha.391 (2026-07-02)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.390 (2026-07-02)
+
+
+### Features
+
+* **ver:** bump chatbot to 6.7 ([#5049](https://github.com/patternfly/patternfly-org/issues/5049)) ([98961d8](https://github.com/patternfly/patternfly-org/commit/98961d88ad75fb49de96d86810e5b71c17b77e96))
+
+
+
+
+
+# 1.4.0-alpha.389 (2026-07-01)
+
+
+### Features
+
+* **ver:** update to new versions ([#5048](https://github.com/patternfly/patternfly-org/issues/5048)) ([19a1327](https://github.com/patternfly/patternfly-org/commit/19a1327f3cc77c59760cf7788bd459cf6ee5b540))
+
+
+
+
+
+# 1.4.0-alpha.388 (2026-06-29)
+
+
+### Bug Fixes
+
+* **docs-framework:** fixes isStickyStuck rendering bugs ([#5044](https://github.com/patternfly/patternfly-org/issues/5044)) ([7d1d14d](https://github.com/patternfly/patternfly-org/commit/7d1d14d5dc205a1719d804f9480a84b58b8fba26))
+
+
+
+
+
+# 1.4.0-alpha.387 (2026-06-26)
+
+
+### Features
+
+* **ver:** update to release testing vers ([#5043](https://github.com/patternfly/patternfly-org/issues/5043)) ([e190a06](https://github.com/patternfly/patternfly-org/commit/e190a068d45710b683ce39ffa87927ebcf473ae5))
+
+
+
+
+
+# 1.4.0-alpha.386 (2026-06-25)
+
+
+### Features
+
+* **ver:** bump to prerelease ([#5039](https://github.com/patternfly/patternfly-org/issues/5039)) ([a1f3e37](https://github.com/patternfly/patternfly-org/commit/a1f3e37f2e80d014fb75599067ad03e876a506dd))
+
+
+
+
+
+# 1.4.0-alpha.385 (2026-06-25)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.384 (2026-06-23)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.383 (2026-06-17)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.382 (2026-06-15)
+
+
+### Bug Fixes
+
+* **CopyIcon:** Replace with brand icon ([#5036](https://github.com/patternfly/patternfly-org/issues/5036)) ([e628208](https://github.com/patternfly/patternfly-org/commit/e6282081668ed61fd3f22960e9dc96a036c4548e))
+
+
+
+
+
+# 1.4.0-alpha.381 (2026-06-04)
+
+**Note:** Version bump only for package @patternfly/ast-helpers
+
+
+
+
+
+# 1.4.0-alpha.380 (2026-05-26)
+
+
+### Features
+
+* **ver:** update to 6.5 release ([#5029](https://github.com/patternfly/patternfly-org/issues/5029)) ([70da474](https://github.com/patternfly/patternfly-org/commit/70da474c28d3ea06f2c920503cebcb2364e5ad5f))
+
+
+
+
+
 # 1.4.0-alpha.379 (2026-05-21)
 
 **Note:** Version bump only for package @patternfly/ast-helpers

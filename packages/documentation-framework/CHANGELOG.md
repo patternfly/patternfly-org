@@ -3,6 +3,520 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 6.55.0 (2026-12-08)
+
+
+### Features
+
+* **documentation-framework:** add density controls to theme selector ([#5127](https://github.com/patternfly/patternfly-org/issues/5127)) ([5bc24e5](https://github.com/patternfly/patternfly-org/commit/5bc24e5b3c7ec99760386b06ddba0501e0ae2c04))
+
+
+
+
+
+## 6.54.7 (2026-11-17)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.54.6 (2026-11-17)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.54.5 (2026-11-09)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.54.4 (2026-10-26)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.54.3 (2026-10-22)
+
+
+### Bug Fixes
+
+* update useIsStuck to useEffect for prerendering, improve sticky tabs ([#5119](https://github.com/patternfly/patternfly-org/issues/5119)) ([bcfef08](https://github.com/patternfly/patternfly-org/commit/bcfef08817e6fad574a1498ce9ad4e9e5e51baa4))
+
+
+
+
+
+## 6.54.2 (2026-10-22)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.54.1 (2026-10-19)
+
+
+### Bug Fixes
+
+* **docs:** Update featured posts ([#5121](https://github.com/patternfly/patternfly-org/issues/5121)) ([a527ade](https://github.com/patternfly/patternfly-org/commit/a527adee8e72fc514bebb600e5b22da2c7bac17c))
+
+
+
+
+
+# 6.54.0 (2026-10-19)
+
+
+### Features
+
+* **ver:** update to 6.7 release ([#5120](https://github.com/patternfly/patternfly-org/issues/5120)) ([249a739](https://github.com/patternfly/patternfly-org/commit/249a7395676970a909a9c955634b123338f868eb))
+
+
+
+
+
+## 6.53.5 (2026-10-16)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.53.4 (2026-10-13)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.53.3 (2026-10-13)
+
+
+### Bug Fixes
+
+* **deps:** Update ChatBot version ([#5116](https://github.com/patternfly/patternfly-org/issues/5116)) ([2a37396](https://github.com/patternfly/patternfly-org/commit/2a37396418d4739b43f623512023d4e4723198e8))
+
+
+
+
+
+## 6.53.2 (2026-10-13)
+
+
+### Bug Fixes
+
+* **docs:** Update featured blog posts ([#5115](https://github.com/patternfly/patternfly-org/issues/5115)) ([ccacb76](https://github.com/patternfly/patternfly-org/commit/ccacb76ebc2be2cd0609128cca37fd5c51b1958f))
+
+
+
+
+
+## 6.53.1 (2026-10-09)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+# 6.53.0 (2026-10-09)
+
+
+### Features
+
+* **ver:** update to 6.7 prereleases ([#5113](https://github.com/patternfly/patternfly-org/issues/5113)) ([ba74419](https://github.com/patternfly/patternfly-org/commit/ba744193c4673bd250f99e789e603e5f29fe3a04))
+
+
+
+
+
+## 6.52.3 (2026-10-06)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.52.2 (2026-10-05)
+
+
+### Bug Fixes
+
+* update expired Slack invite links ([#5109](https://github.com/patternfly/patternfly-org/issues/5109)) ([0bcc346](https://github.com/patternfly/patternfly-org/commit/0bcc34620c9a735457a67e2396e609944cf30320))
+
+
+
+
+
+## 6.52.1 (2026-10-01)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+# 6.52.0 (2026-09-22)
+
+
+### Features
+
+* **ver:** update to new versions ([#5104](https://github.com/patternfly/patternfly-org/issues/5104)) ([09ed978](https://github.com/patternfly/patternfly-org/commit/09ed978cd28631dfaa4b908157b30f1684f1a82d))
+
+
+
+
+
+## 6.51.15 (2026-09-21)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.14 (2026-09-17)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.13 (2026-09-09)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.12 (2026-09-08)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.11 (2026-09-03)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.10 (2026-09-03)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.9 (2026-09-02)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.8 (2026-09-01)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.7 (2026-08-13)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.6 (2026-08-10)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.5 (2026-08-10)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.4 (2026-08-05)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.3 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.2 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.51.1 (2026-08-04)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+# 6.51.0 (2026-08-03)
+
+
+### Features
+
+* **misc:** separate CSSVariables into its own tab ([#5046](https://github.com/patternfly/patternfly-org/issues/5046)) ([0ecb4d3](https://github.com/patternfly/patternfly-org/commit/0ecb4d34d9f8100c1088936b765f98ecca9b94b6))
+
+
+
+
+
+# 6.50.0 (2026-08-03)
+
+
+### Features
+
+* **ver:** bump PatternFly packages to 6.6.1 and fix export issue with Astro build. ([#5093](https://github.com/patternfly/patternfly-org/issues/5093)) ([89523fb](https://github.com/patternfly/patternfly-org/commit/89523fb9d16968340f89be200985c74b2d1a1214))
+
+
+
+
+
+## 6.49.7 (2026-08-03)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.49.6 (2026-07-31)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.49.5 (2026-07-28)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.49.4 (2026-07-27)
+
+
+### Bug Fixes
+
+* **nav:** close sidebar on mobile breakpoint ([#5087](https://github.com/patternfly/patternfly-org/issues/5087)) ([75b6042](https://github.com/patternfly/patternfly-org/commit/75b6042db3183f752f64b83a52ab1818d70c261d))
+
+
+
+
+
+## 6.49.3 (2026-07-27)
+
+
+### Bug Fixes
+
+* keep examples from pushing jump links off screen ([#5085](https://github.com/patternfly/patternfly-org/issues/5085)) ([0043ada](https://github.com/patternfly/patternfly-org/commit/0043adad446e627141d0938bb33253d5e66e0470))
+
+
+
+
+
+## 6.49.2 (2026-07-22)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.49.1 (2026-07-15)
+
+
+### Bug Fixes
+
+* **docs-framework:** let examples shrink to fit window width ([#5075](https://github.com/patternfly/patternfly-org/issues/5075)) ([5bbd5ef](https://github.com/patternfly/patternfly-org/commit/5bbd5ef45ef49ed1d823bbc4637775945bdab3f4))
+
+
+
+
+
+# 6.49.0 (2026-07-02)
+
+
+### Features
+
+* **ver:** bump to chatbot 6.7.1 ([#5057](https://github.com/patternfly/patternfly-org/issues/5057)) ([c20b899](https://github.com/patternfly/patternfly-org/commit/c20b899f046a73bf317234304c5c743873bfcd65))
+
+
+
+
+
+## 6.48.1 (2026-07-02)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+# 6.48.0 (2026-07-02)
+
+
+### Features
+
+* **ver:** bump chatbot to 6.7 ([#5049](https://github.com/patternfly/patternfly-org/issues/5049)) ([98961d8](https://github.com/patternfly/patternfly-org/commit/98961d88ad75fb49de96d86810e5b71c17b77e96))
+
+
+
+
+
+# 6.47.0 (2026-07-01)
+
+
+### Features
+
+* **ver:** update to new versions ([#5048](https://github.com/patternfly/patternfly-org/issues/5048)) ([19a1327](https://github.com/patternfly/patternfly-org/commit/19a1327f3cc77c59760cf7788bd459cf6ee5b540))
+
+
+
+
+
+## 6.46.1 (2026-06-29)
+
+
+### Bug Fixes
+
+* **docs-framework:** fixes isStickyStuck rendering bugs ([#5044](https://github.com/patternfly/patternfly-org/issues/5044)) ([7d1d14d](https://github.com/patternfly/patternfly-org/commit/7d1d14d5dc205a1719d804f9480a84b58b8fba26))
+
+
+
+
+
+# 6.46.0 (2026-06-26)
+
+
+### Features
+
+* **ver:** update to release testing vers ([#5043](https://github.com/patternfly/patternfly-org/issues/5043)) ([e190a06](https://github.com/patternfly/patternfly-org/commit/e190a068d45710b683ce39ffa87927ebcf473ae5))
+
+
+
+
+
+# 6.45.0 (2026-06-25)
+
+
+### Features
+
+* **ver:** bump to prerelease ([#5039](https://github.com/patternfly/patternfly-org/issues/5039)) ([a1f3e37](https://github.com/patternfly/patternfly-org/commit/a1f3e37f2e80d014fb75599067ad03e876a506dd))
+
+
+
+
+
+## 6.44.5 (2026-06-25)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.44.4 (2026-06-23)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.44.3 (2026-06-17)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+## 6.44.2 (2026-06-15)
+
+
+### Bug Fixes
+
+* **CopyIcon:** Replace with brand icon ([#5036](https://github.com/patternfly/patternfly-org/issues/5036)) ([e628208](https://github.com/patternfly/patternfly-org/commit/e6282081668ed61fd3f22960e9dc96a036c4548e))
+
+
+
+
+
+## 6.44.1 (2026-06-04)
+
+**Note:** Version bump only for package @patternfly/documentation-framework
+
+
+
+
+
+# 6.44.0 (2026-05-26)
+
+
+### Features
+
+* **ver:** update to 6.5 release ([#5029](https://github.com/patternfly/patternfly-org/issues/5029)) ([70da474](https://github.com/patternfly/patternfly-org/commit/70da474c28d3ea06f2c920503cebcb2364e5ad5f))
+
+
+
+
+
 ## 6.43.7 (2026-05-21)
 
 **Note:** Version bump only for package @patternfly/documentation-framework
