@@ -1,38 +1,37 @@
 export const featuredPostsData = {
   post1: {
-    title: "Welcome to PatternFly 6",
-    author: "Erin Donehoo",
-    length: "5 min read",
-    URL: "https://medium.com/patternfly/welcome-to-patternfly-6-5c372f2fd5de",
+    title: "Behind Project Felt: Unifying Red Hat's Design Systems",
+    author: "Jan Wright",
+    length: "6 min read",
+    URL: "https://medium.com/patternfly/behind-project-felt-unifying-red-hats-design-systems-1f2a51051f5b",
     // Use resize:fit:600 in URL
-    imageURL:
-      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*FOVVqeJPmsoM6uJqsZHXZA.png",
+    imageURL: "https://miro.medium.com/v2/resize:fit:600/format:webp/1*4JIniqdbP7Dw2ExOQ-kzvA.png",
   },
   post2: {
-    title: "Open source is a two-way street",
-    author: "Eric Olkowski and Divyanshu Gupta",
-    length: "5 min read",
-    URL: "https://medium.com/patternfly/open-source-is-a-two-way-street-71c31f6c8384",
+    title: "Bridging design systems",
+    author: "Rebecca Alpert",
+    length: "7 min read",
+    URL: "https://medium.com/patternfly/bridging-design-systems-5e8188b45cbd",
     // Use resize:fit:600 in URL
     imageURL:
-      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*iyxUnqaepI63DxmM7U56cg.png",
+      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*AD1bot-cnuiDK_aZ8wrb-g.png",
   },
   post3: {
-    title: "Vibe coding and beyond",
-    author: "Nicole Thoen",
-    length: "7 min read",
-    URL: "https://medium.com/patternfly/vibe-coding-and-beyond-b4bc80b7a74f",
+    title: "5 lessons learnt from designing an AI feature",
+    author: "Frank Chen",
+    length: "5 min read",
+    URL: "https://medium.com/patternfly/5-lessons-learnt-from-designing-an-ai-feature-6adf1d0f3dc4",
     // Use resize:fit:600 in URL
     imageURL:
-      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*oHJSZu-i_5qI5MX4d11vjw.png",
+      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*o4833eC6Y94r1EH54jo79w.png",
   },
   post4: {
-    title: "Motion with purpose",
-    author: "Erin Donehoo",
-    length: "6 min read",
-    URL: "https://medium.com/patternfly/motion-with-purpose-7ac3bd08efba",
+    title: "How to Spot a Fake",
+    author: "Summer Peterson",
+    length: "8 min read",
+    URL: "https://medium.com/patternfly/how-to-spot-a-fake-7760751a9279",
     // Use resize:fit:600 in URL
     imageURL:
-      "https://miro.medium.com/v2/resize:fit:600/format:webp/0*f2KRU4Bw2ZmoOSOy",
+      "https://miro.medium.com/v2/resize:fit:600/format:webp/1*iH9a_Eu6J5YtWEXeCRYUVQ.png",
   },
 };

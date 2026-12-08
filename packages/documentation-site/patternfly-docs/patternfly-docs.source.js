@@ -20,7 +20,18 @@ module.exports = (sourceMD, sourceProps, sourceFunctionDocs) => {
     sourceMD(path.join(contentBase, 'get-started/training/**/*.md'), 'get-started');
     sourceMD(path.join(contentBase, 'releases/**/*.md'), 'releases');
 
-    sourceMD(path.join(contentBase, 'AI/**/*.md'), 'AI');
+    // The development guidelines are served by the doc-core API, not the legacy documentation UI.
+    sourceMD(path.join(contentBase, 'AI/**/*.md'), 'AI', path.join(contentBase, 'AI/development-guidelines/**/*.md'));
+
+    // AI guidelines from @project-felt/ai-guidelines
+    const aiGuidelinesPath = require
+      .resolve('@project-felt/ai-guidelines/package.json')
+      .replace('package.json', 'content');
+    const guidelinesPageOptions = {
+      frontmatterMapping: { title: 'id', order: 'sortValue' },
+      frontmatterDefaults: { section: 'AI', subsection: 'Guidelines' }
+    };
+    sourceMD(path.join(aiGuidelinesPath, '*.md'), 'ai-guidelines', undefined, guidelinesPageOptions);
 
     sourceMD(path.join(contentBase, 'get-help/**/*.md'), 'get-help');
     sourceMD(path.join(contentBase, 'get-involved/**/*.md'), 'get-involved');
@@ -192,11 +203,10 @@ module.exports = (sourceMD, sourceProps, sourceFunctionDocs) => {
   );
 
   // Chatbot
-  const virtualAssistantPath = require.resolve('@patternfly/chatbot/package.json').replace('package.json', 'src');
+  const chatbotRoot = require.resolve('@patternfly/chatbot').replace(/\/dist\/.*$/, '');
+  const virtualAssistantPath = path.join(chatbotRoot, 'src');
 
-  const virtualAssistantBase = require
-    .resolve('@patternfly/chatbot/package.json')
-    .replace('package.json', 'patternfly-docs/content/extensions/chatbot');
+  const virtualAssistantBase = path.join(chatbotRoot, 'patternfly-docs/content/extensions/chatbot');
 
   sourceProps(
     path.join(virtualAssistantPath, "/**/*.tsx"),

@@ -13,25 +13,43 @@ const CONTRAST_MODES = {
   GLASS: 'contrast-glass'
 };
 
+const DENSITY_MODES = {
+  DEFAULT: 'density-default',
+  COMPACT: 'density-compact',
+  SPACIOUS: 'density-spacious'
+};
+
 const THEME_VARIANT_MODES = {
   DEFAULT: 'theme-default',
-  UNIFIED: 'theme-redhat'
+  FELT: 'theme-felt'
 };
 
 export const THEME_TYPES = {
   COLOR: 'color',
   CONTRAST: 'contrast',
-  THEME_VARIANT: 'theme-variant'
+  THEME_VARIANT: 'theme-variant',
+  DENSITY: 'density'
 };
 
 class ThemeManager {
-  constructor({ storageKey, modes, defaultMode, cssClass, classEnabledMode, mediaQueryString }) {
+  constructor({
+    storageKey,
+    modes,
+    defaultMode,
+    cssClass,
+    classEnabledMode,
+    mediaQueryString,
+    attributeName,
+    modeAttributeValues
+  }) {
     this.storageKey = storageKey;
     this.modes = modes;
     this.defaultMode = defaultMode;
     this.cssClass = cssClass;
     this.classEnabledMode = classEnabledMode;
     this.mediaQueryString = mediaQueryString;
+    this.attributeName = attributeName;
+    this.modeAttributeValues = modeAttributeValues || {};
     this.isBrowser = typeof window !== 'undefined' && window.matchMedia && window.localStorage;
   }
 
@@ -46,7 +64,13 @@ class ThemeManager {
     if (!this.isBrowser) {
       return;
     }
-    const storedValue = localStorage.getItem(this.storageKey);
+
+    let storedValue = localStorage.getItem(this.storageKey);
+    if (storedValue === 'theme-redhat') {
+      storedValue = 'theme-felt';
+      localStorage.setItem(this.storageKey, storedValue);
+    }
+    
     return storedValue || this.defaultMode;
   }
 
@@ -76,6 +100,9 @@ class ThemeManager {
   }
 
   addClass() {
+    if (!this.cssClass) {
+      return;
+    }
     const htmlElement = this.getHtmlElement();
     if (htmlElement && !htmlElement.classList.contains(this.cssClass)) {
       htmlElement.classList.add(this.cssClass);
@@ -83,9 +110,47 @@ class ThemeManager {
   }
 
   removeClass() {
+    if (!this.cssClass) {
+      return;
+    }
     const htmlElement = this.getHtmlElement();
     if (htmlElement && htmlElement.classList.contains(this.cssClass)) {
       htmlElement.classList.remove(this.cssClass);
+    }
+  }
+
+  setAttribute(value) {
+    const htmlElement = this.getHtmlElement();
+    if (htmlElement && this.attributeName && value) {
+      htmlElement.setAttribute(this.attributeName, value);
+    }
+  }
+
+  removeAttribute() {
+    const htmlElement = this.getHtmlElement();
+    if (htmlElement && this.attributeName && htmlElement.hasAttribute(this.attributeName)) {
+      htmlElement.removeAttribute(this.attributeName);
+    }
+  }
+
+  updateAttribute() {
+    if (!this.isBrowser || !this.attributeName) {
+      return;
+    }
+
+    // ALWAYS read from localStorage to ensure we have the correct mode for THIS theme
+    const storedMode = this.getStoredValue();
+
+    // Resolve system modes against the media query, all other modes apply as stored
+    const resolvedMode = storedMode === this.modes.SYSTEM ? this.resolve() : storedMode;
+
+    // Map the resolved mode to its data-felt-* attribute value (e.g. high-contrast, glass, compact, spacious)
+    const attributeValue = this.modeAttributeValues[resolvedMode];
+
+    if (attributeValue) {
+      this.setAttribute(attributeValue);
+    } else {
+      this.removeAttribute();
     }
   }
 
@@ -113,6 +178,9 @@ class ThemeManager {
     } else {
       this.removeClass();
     }
+
+    // Keep the data-felt-* attribute in sync with the class
+    this.updateAttribute();
   }
 }
 
@@ -124,7 +192,12 @@ class ContrastThemeManager extends ThemeManager {
       defaultMode,
       cssClass: 'pf-v6-theme-high-contrast',
       classEnabledMode: modes.HIGH_CONTRAST,
-      mediaQueryString
+      mediaQueryString,
+      attributeName: 'data-felt-mode',
+      modeAttributeValues: {
+        [modes.HIGH_CONTRAST]: 'high-contrast',
+        [modes.GLASS]: 'glass'
+      }
     });
     this.glassClass = 'pf-v6-theme-glass';
   }
@@ -168,6 +241,9 @@ class ContrastThemeManager extends ThemeManager {
     } else if (!shouldHaveGlass && htmlElement.classList.contains(this.glassClass)) {
       htmlElement.classList.remove(this.glassClass);
     }
+
+    // Keep the data-felt-mode attribute in sync with the classes
+    this.updateAttribute();
   }
 }
 
@@ -190,8 +266,8 @@ const themeVariantManager = new ThemeManager({
   storageKey: 'theme-variant-preference',
   modes: THEME_VARIANT_MODES,
   defaultMode: THEME_VARIANT_MODES.DEFAULT,
-  cssClass: 'pf-v6-theme-redhat',
-  classEnabledMode: THEME_VARIANT_MODES.UNIFIED,
+  cssClass: 'pf-v6-theme-felt',
+  classEnabledMode: THEME_VARIANT_MODES.FELT,
   mediaQueryString: '(prefers-color-scheme: dark)' // Not used for variant, but required
 });
 
@@ -202,9 +278,24 @@ const contrastThemeManager = new ContrastThemeManager({
   mediaQueryString: '(prefers-contrast: more)'
 });
 
+const densityThemeManager = new ThemeManager({
+  storageKey: 'density-preference',
+  modes: DENSITY_MODES,
+  defaultMode: DENSITY_MODES.DEFAULT,
+  cssClass: null, // No legacy class for density; it is attribute-driven (data-felt-density)
+  classEnabledMode: null,
+  mediaQueryString: '(prefers-color-scheme: dark)', // Not used for density, but required
+  attributeName: 'data-felt-density',
+  modeAttributeValues: {
+    [DENSITY_MODES.COMPACT]: 'compact',
+    [DENSITY_MODES.SPACIOUS]: 'spacious'
+  }
+});
+
 registerThemeManager(THEME_TYPES.COLOR, colorThemeManager);
 registerThemeManager(THEME_TYPES.THEME_VARIANT, themeVariantManager);
 registerThemeManager(THEME_TYPES.CONTRAST, contrastThemeManager);
+registerThemeManager(THEME_TYPES.DENSITY, densityThemeManager);
 
 /**
  * Unified theme hook that accepts a theme type parameter

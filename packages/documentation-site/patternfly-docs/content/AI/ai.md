@@ -3,42 +3,92 @@ id: Overview
 title: AI overview
 section: AI
 sortValue: 1
---- 
+---
 import { Alert, AlertActionLink, Accordion, AccordionItem, AccordionContent, AccordionToggle, Button, Card, CardHeader, CardTitle, CardBody, CardFooter, Checkbox, Divider,  DescriptionList, DescriptionListTerm, DescriptionListGroup,  DescriptionListDescription, Grid, GridItem} from '@patternfly/react-core';
 import ExternalLinkSquareAltIcon from '@patternfly/react-icons/dist/esm/icons/external-link-square-alt-icon';
+import DownloadIcon from '@patternfly/react-icons/dist/esm/icons/download-icon';
+import { Icon } from '@patternfly/react-core';
+import RhUiAiCreateIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-create-icon';
+import RhUiAiEditIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-edit-icon';
+import RhUiAiEnhanceIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-enhance-icon';
+import RhUiAiErrorIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-error-icon';
+import RhUiAiExperienceFillIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-experience-fill-icon';
+import RhUiAiExperienceIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-experience-icon';
+import RhUiAiFilterIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-filter-icon';
+import RhUiAiInfoIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-info-icon';
+import RhUiAiSearchIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-search-icon';
+import RhUiAiTroubleshootIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-ai-troubleshoot-icon';
 
-When used thoughtfully, **AI** can enhance user experiences through personalized interactions, increased efficiency, and innovative designs. 
+When used thoughtfully, **AI** can enhance user experiences through personalized interactions, increased efficiency, and innovative designs. Regardless of the AI resources or workflows you use, it's important to ensure that you're aligned with the compliance rules, ethical considerations, and best practices on this page.
 
-To support your AI practices, we provide a range of AI tools that you can integrate into your workflows, plus guidance for using AI with PatternFly:
+## PatternFly AI resources
 
-- **[Rapid prototyping](/ai/rapid-prototyping):** How to quickly test and iterate on AI features during the early stages of design.
-- **[AI-assisted code migration](/ai/ai-assisted-code-migration):** How to quickly test and iterate on AI features during the early stages of design.
-- **[Conversational Design Principles](/ai/conversation-design):** Guidance for designing effective and human-centered text-based conversational flows.
-- **[Rapid Prototyping Guidelines](/ai/generative-uis/overview):** How to quickly test and iterate on AI features during the early stages of design.
+### Guidelines
 
-Regardless of the AI resources or workflow you're using, it's important to ensure that you're aligned with the compliance rules, ethical considerations, and best practies on this page. 
+- **[AI design principles](/ai/guidelines/ai-design-principles):** Core principles for designing AI-enabled experiences at Red Hat.
+- **[Legal requirements](/ai/guidelines/legal-requirements):** Legal review requirements for AI-enabled features.
+- **[Transparency notices](/ai/guidelines/transparency-notices):** Guidelines for communicating AI usage to users through visual and verbal indicators.
+- **[Iconography](/ai/guidelines/iconography):** Guidelines for using AI-related icons, sparkles, and visual representations.
+- **[Color](/ai/guidelines/color):** Color usage guidelines for AI-enabled features.
+- **[Chatbot avatars](/ai/guidelines/chatbot-avatars):** Guidelines for chatbot avatar design, robot icons, and launch buttons.
+- **[Animation](/ai/guidelines/animation):** Guidelines for AI-related animations and sparkle effects.
+- **[Conversation design](/ai/guidelines/conversation-design):** Guidance for designing effective and human-centered AI conversations.
+
+### AI-assisted development
+
+- **[Marketplace](/ai/ai-assisted-development/marketplace):** Plugins for PatternFly and UXD workflows that give AI coding assistants knowledge and skills to generate more accurate, design-system-compliant code.
+- **[PatternFly CLI](/ai/ai-assisted-development/patternfly-cli):** A command-line tool for scaffolding projects, performing code modifications, and running project-related tasks.
+- **[PatternFly MCP](/ai/ai-assisted-development/patternfly-mcp):** An MCP server that gives AI coding tools PatternFly knowledge and capabilities.
+- **[Rapid prototyping](/ai/ai-assisted-development/rapid-prototyping):** Guidance for generating and iterating AI features during early stages of design.
+- **[AI-assisted code migration](/ai/ai-assisted-development/ai-assisted-code-migration):** Guidance for using AI to speed up and simplify codebase migrations.
+- **[Compass layout (org demos)](/components/compass/org-demos):** Full-page Compass layout examples for generative UI patterns. For React Flow integration, see the [React Flow guide](/developer-guides/react-flow).
 
 ---
 
-## How do I ensure compliance?
+## Using AI icons in React
 
-There are important compliance rules and ethical considerations that must guide your use of AI with PatternFly.
+The following AI icons are available in the [@patternfly/react-icons](https://www.npmjs.com/package/@patternfly/react-icons) package. For detailed usage guidelines, see [Iconography](/ai/guidelines/iconography).
 
-### Red hat policies
+| **Icon** | **React** | **Text label** | **Usage** |
+| :---: | --- | --- | --- |
+| <Icon size="lg"><RhUiAiExperienceIcon /></Icon> | RhUiAiExperienceIcon | | General AI identification, or when no other AI icon is appropriate. |
+| <Icon size="lg"><RhUiAiExperienceFillIcon /></Icon> | RhUiAiExperienceFillIcon | | General AI identification, or when no other AI icon is appropriate. |
+| <Icon size="lg"><RhUiAiCreateIcon /></Icon> | RhUiAiCreateIcon | "Create with AI" | Create something new with the help of AI. |
+| <Icon size="lg"><RhUiAiEditIcon /></Icon> | RhUiAiEditIcon | "Edit with AI" | Edit something with the help of AI. Typically used for editing text. |
+| <Icon size="lg"><RhUiAiEnhanceIcon /></Icon> | RhUiAiEnhanceIcon | "Enhance with AI" | Enhance something with AI. |
+| <Icon size="lg"><RhUiAiErrorIcon /></Icon> | RhUiAiErrorIcon | "Error found by AI" | A problem has been identified by AI. |
+| <Icon size="lg"><RhUiAiFilterIcon /></Icon> | RhUiAiFilterIcon | "Filter with AI" | Filter data with the help of AI. |
+| <Icon size="lg"><RhUiAiInfoIcon /></Icon> | RhUiAiInfoIcon | "Information by AI" | Information partially or completely generated by AI. |
+| <Icon size="lg"><RhUiAiSearchIcon /></Icon> | RhUiAiSearchIcon | "Search with AI" | Search with the help of AI. |
+| <Icon size="lg"><RhUiAiTroubleshootIcon /></Icon> | RhUiAiTroubleshootIcon | "Troubleshoot with AI" | Receive help from AI when troubleshooting issues. |
+
+In Figma, these icons are available in the PatternFly components library via the Red Hat brand library. Using the icon wrapper component, you can swap the icons in the instance menu:
+
+<div class="ws-docs-content-img">
+![Menu in Figma showing how to switch between PatternFly and Red Hat icon libraries](./img/rh-icons-figma.png)
+</div>
+
+---
+
+## What rules and best practices do I need to follow?
+
+All AI systems built with PatternFly must adhere to Red Hat's legal and ethical framework.
+
+### Red Hat policies
 
 When using PatternFly to design Red Hat products, you *must* adhere to AI-related policies that Red Hat has previously outlined. This means you must:
 - Gain approval before using AI technology for business related to Red Hat.
 - Gain approval before using certain information as input for AI technology.
 - Review, test, and validate generative AI model output.
-- Always consider data privacy when entering company or personal information into AI resources, and ensure compliance with all company data protection policies and rules around AI usage.   
+- Always consider data privacy when entering company or personal information into AI resources, and ensure compliance with all company data protection policies and rules around AI usage.
 
 <Button component="a" href="https://source.redhat.com/?signin&r=%2fdepartments%2flegal%2fglobal_legal_compliance%2fcompliance_folder%2fpolicy_on_the_use_of_ai_technologypdf" target="_blank" variant="link" isInline icon={<ExternalLinkSquareAltIcon />} iconPosition="end">
       View policy details (requires Red Hat login)
 </Button>
 
-## How do I ensure ethical practice?
+### PatternFly AI principles
 
-There are 5 core principles of PatternFly AI: accountability, explainability, transparency, fairness, and human-centeredness. These principles create an ethics-first framework for AI use, and any AI system built with PatternFly should adhere to all **five principles**.
+These five core principles create our ethics-first framework, which should guide the use of AI related to PatternFly.
 
 <Grid hasGutter>
 <GridItem span={6}>
@@ -47,7 +97,7 @@ There are 5 core principles of PatternFly AI: accountability, explainability, tr
     <CardTitle>Accountability</CardTitle>
     </CardHeader>
     <CardBody>
-        All people involved in any step of creating AI are **accountable** for considering its impact. There should be clearly defined roles for design, development, and deployment. Decisions and processes should be well-documented.
+        All people involved in any step of creating AI are **accountable** for considering its impact. Roles and processes are clearly defined and documented.
     </CardBody>
     </Card>
 </GridItem>
@@ -57,7 +107,7 @@ There are 5 core principles of PatternFly AI: accountability, explainability, tr
     <CardTitle>Explainability</CardTitle>
     </CardHeader>
     <CardBody>
-        AI systems should be easy to **explain** and comprehend. Humans should be able to easily perceive, recognize, and understand their decision-making processes. Imperceptible AI is *not* ethical. 
+        AI systems should be easy to **explain** and comprehend. Humans should be able to easily perceive, recognize, and understand their decision-making processes. Imperceptible AI is *not* ethical.
     </CardBody>
     </Card>
 </GridItem>
@@ -87,109 +137,60 @@ There are 5 core principles of PatternFly AI: accountability, explainability, tr
     <CardTitle>Human-centeredness</CardTitle>
     </CardHeader>
     <CardBody>
-        At their core, AI systems must prioritize a **human-centered** approach, focusing on addressing real needs and empowering humans. They should emphasize accessibility, transparency, user autonomy, and privacy. To build trust and promote understanding, these systems should provide users with intuitive interfaces and clear communication of intentions and capabilities. 
+        At their core, AI systems must prioritize a **human-centered** approach, focusing on addressing real needs and empowering humans. They should emphasize accessibility, transparency, user autonomy, and privacy. To build trust and promote understanding, these systems should provide users with intuitive interfaces and clear communication of intentions and capabilities.
     </CardBody>
     </Card>
 </GridItem>
 </Grid>
 
-### Ethical design checklist 
-
-When working on an AI system, you should consciously check that you're in alignment with the core principles of PatternFly AI. While this is an area that will continue to evolve with the rest of the industry, the following checklists outline some of the key areas that you should consider for each principle.
-
-#### Accountability
-
-| <div style="width:10rem">Key area</div> | Rule | <div style="width:10rem">Status</div>| 
-| --- | --- | --- |
-| Policies | Company AI policies are readily accessible to all team members. | <Checkbox id="accountability-policies" label="Compliant"></Checkbox>
-| Legal compliance | All necessary laws, regulations, and ethical guidelines are followed throughout the development process. AI does not enable illegal, unethical, or contract-breaking activities. | <Checkbox id="accountability-legal" label="Compliant"></Checkbox>
-| Practices | AI does not answer unsafe questions or access unsecure data. | <Checkbox id="accountability-practices" label="Compliant"></Checkbox>
-
-#### Explainability
-
-| <div style="width:10rem">Key area</div> | Rule | <div style="width:10rem">Status</div>| 
-| --- | --- | --- |
-| Outcomes | There are clear explanations available that describe how AI conclusions are reached. | <Checkbox id="explainability-outcomes" label="Compliant"></Checkbox>
-| Citations | Any related citations are provided to users. | <Checkbox id="explainability-citations" label="Compliant"></Checkbox>|
-| Context | To support troubleshooting, AI gives context to Red Hatters who review its interactions. |<Checkbox id="explainability-context" label="Compliant"></Checkbox> |
-
-#### Transparency
-
-| <div style="width:10rem">Key area</div> | Rule | <div style="width:10rem">Status</div>| 
-| --- | --- | --- |
-| Documentation | Design processes and decisions are well documented.| <Checkbox id="transparency-documentation" label="Compliant"></Checkbox>
-| Data usage | Informed consent is obtained to collect and use data. The ways that user data is collected, stored, and used are openly shared. AI is clear about the data that it records. | <Checkbox id="transparency-data-usage" label="Compliant"></Checkbox>
-| Confidence | AI shares when it has low confidence in its response. |<Checkbox id="transparency-confidence" label="Compliant"></Checkbox>
-| Limitations | AI shares when it believes that it can’t fulfill a request. | <Checkbox id="transparency-limitations" label="Compliant"></Checkbox>
-
-#### Fairness
-
-| <div style="width:10rem">Key area</div> | Rule | <div style="width:10rem">Status</div>| 
-| --- | --- | --- |
-| Bias | Potential biases are identified, reduced, and actively studied. | <Checkbox id="fairness-bias" label="Compliant"></Checkbox>
-| Inclusion | Designs are inclusive and accommodating of various user demographics. | <Checkbox id="fairness-inclusion" label="Compliant"></Checkbox>
-| Equal access | Access to AI technologies is available and beneficial to as many users and communities as possible. | <Checkbox id="fairness-equal-access" label="Compliant"></Checkbox>
-
-#### Human-centeredness 
-
-| <div style="width:10rem">Key area</div> | Rule | <div style="width:10rem">Status</div>| 
-| --- | --- | --- |
-| Value and need | AI is aligned with user needs and values and will be continuously refined based on user feedback and ethical considerations.  | <Checkbox id="human-centered-value" label="Compliant"></Checkbox>
-| Communication | AI has a predictable tone and voice. It can handle emotional responses from users gracefully. | <Checkbox id="human-centered-communication" label="Compliant"></Checkbox>
-| Cultural sensitivity | Cultural differences are considered and respected.  | <Checkbox id="human-centered-cultural" label="Compliant"></Checkbox>
-| Data rights and control | Users have control over their data, including the ability to access, modify, and delete their information. AI does not act on behalf of users without explicit permission and clear opportunities for permission withdrawal.  | <Checkbox id="human-centered-data-rights" label="Compliant"></Checkbox>
-| Optional | There is an obvious and simple way for users to opt out of using AI. | <Checkbox id="human-centered-optional" label="Compliant"></Checkbox>
-| Privacy | Personally identifiable information is protected and used responsibly.  | <Checkbox id="human-centered-privacy" label="Compliant"></Checkbox>
-
-## How do I apply AI design best practices?
+## How do I design AI features with best practices in mind?
 
 When designing, developing, and using AI, consider the following ethical and best-practice guidelines.
 
+### Document your value proposition
+
+Every AI product should begin with a documented user need and problem statement. Before choosing a technology, identify the specific gap in the current experience that AI is uniquely qualified to fill.
+
 ### Determine if AI adds value
 
-Not all uses of AI are good for your UX strategy. As much as possible, conduct research to identify real user needs that AI features could help solve
+Not all uses of AI are good for your UX strategy. Conduct research to identify real user needs where AI provides a clear advantage over traditional UI patterns.
 
-Some of the more common problems that AI *might* be able to help solve include:
-- Increasing users' productivity and efficiency.
-- Personalizing user experience to make engagements more personal and relevant.
-- Making design processes more sustainable.
+**Do not** add AI features simply because they are new or trendy. If the value proposition isn't documented and validated by research, stick to standard UI.
 
 #### When to use AI
-Depending on your users' needs, value-adding features could include:
-- AI-driven search, to tailor search results to a user's unique needs. 
-- AI that helps streamline onboarding, data entry, or routine job tasks. 
-- AI that makes product recommendations based on a user's history. 
+- **Improve productivity:** Streamlining onboarding, data entry, or routine job tasks.
+- **Offer better personalization:** Tailoring search results or dashboard views to a user's unique history.
+- **Support sustainability:** Making design and development processes more repeatable.
 
-#### When not to use AI
-- Do not add AI features simply because they are new, trendy, or fun. They need to matter to the user.
+#### Choosing the right AI technology
+Some AI features are better suited for different types of AI, and they should align with the user's risk tolerance.
 
-### Enhance—don't replace—human abilities
+| AI feature type | Usage | Risk tolerance |
+| :--- | :--- | :--- |
+| **Generative AI** | Summarization, creative brainstorming, and conversational support. | **Lower:** Best when a "human-in-the-loop" can verify and edit the output. |
+| **Predictive or structured AI** | Data classification, trend forecasting, and risk scoring. | **Higher:** Best for tasks requiring high precision and repeatable, data-driven outcomes. |
 
-AI is best when it enhances human abilities, not when it's used to replace humans. It cannot exist in a silo—humans help bring the value of AI to life.
+## Ethical design and compliance checklist
 
-To ensure that the design of AI systems is human-centered, follow these practices: 
+When working on an AI system, you should consciously check that you're in alignment with the core principles and best practices of PatternFly and Red Hat.
 
-- Nurture collaboration and cross-team alignment.
-- Welcome multiple perspectives to encourage creativity and help mitigate bias. 
-- Check AI output for accuracy and identify areas where meaning is lost, language isn't inclusive, or information isn't true. Ask peers to review your AI-generated deliverables to help fact-check and catch mistakes.
+To help teams navigate best practices and requirements, we offer a guiding checklist that covers accountability, transparency, and fairness standards. Note that this resource is open to change and is not exhaustive. Always ensure you're following the most up-to-date industry standards and Red Hat AI requirements.
 
-### Be transparent with your users
+<Button
+  variant="secondary"
+  icon={<DownloadIcon />}
+  component="a"
+  href="https://raw.githubusercontent.com/patternfly/patternfly-org/main/packages/documentation-site/patternfly-docs/content/AI/Red-Hat-AI-Ethics-Compliance-Checklist.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Download Ethics and Compliance Checklist (PDF)
+</Button>
 
-As one of our core pillars, transparency is essential for ethical design with AI. 
+### Core guidelines for AI
 
-To help people understand and trust AI features: 
+While the checklist handles the details, keep these three non-negotiables in mind:
 
-- Tell users when AI is being used.
-- Make its capabilities and limitations clear to set appropriate expectations.
-- Explain how AI makes decisions.
-- Keep users in control and let them decide how they interact with AI.
-- Be clear and honest when AI fails or hallucinates.
-
-### Be prepared for something to go wrong 
-
-Errors and failure are inevitable when working with AI, so it is essential that you are prepared to handle undesired outcomes. You should understand the risk involved in AI and the impact that an error may have. 
-
-To create a plan for issues, start by following these guidelines: 
-
-- When AI fails, be explicit about errors and let users regain control as they want.
-- Provide easy access to human support.
+- **Imperceptible AI is not ethical:** Users must always be able to recognize when they are interacting with an AI system.
+- **Communicate uncertainty:** If a model has low confidence in a result, the UI must reflect that uncertainty to the user.
+- **Human-in-the-loop:** AI should augment human expertise. Always have a human review AI-generated output for accuracy and tone before it is finalized.
