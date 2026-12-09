@@ -117,7 +117,7 @@ const clientConfig = async (env, argv) => {
         {
           test: reactCSSRegex,
           exclude: /react-catalog-view-extension\/dist\/css\/.*\.css$/,
-          use: 'null-loader'
+          use: require.resolve('./null-loader')
         },
       ]
     },

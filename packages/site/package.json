@@ -20,7 +20,9 @@
     "@patternfly/patternfly-doc-core": "^1.24.3",
     "@patternfly/react-icons": "^6.6.1",
     "@project-felt/ai-guidelines": "github:project-felt/ai-guidelines#main",
-    "astro": "^5.18.0"
+    "astro": "^5.18.0",
+    "react": "^18",
+    "react-dom": "^18"
   },
   "devDependencies": {
     "tsx": "^4.21.0",

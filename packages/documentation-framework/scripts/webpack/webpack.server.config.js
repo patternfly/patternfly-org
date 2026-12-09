@@ -9,7 +9,7 @@ const serverConfig = async (env, argv) => {
   return {
     output: {
       path: path.resolve('.cache/ssr-build'), // Don't bloat `public` dir
-			libraryTarget: 'commonjs2' // Use module.exports
+      library: { type: 'commonjs2' } // Use module.exports
     },
     target: 'node', // Load chunks using require
     plugins: [
@@ -27,12 +27,12 @@ const serverConfig = async (env, argv) => {
       rules: [
         {
           test: /\.css$/,
-          use: 'null-loader'
+          use: require.resolve('./null-loader')
         },
         // This does weird things to document
         {
           test: /(novnc-core|@novnc\/novnc)\/.*\.js/,
-          use: 'null-loader'
+          use: require.resolve('./null-loader')
         }
       ]
     },
@@ -47,7 +47,8 @@ const serverConfig = async (env, argv) => {
       },
     },
     // Load in prerender.js instead
-    externals: ['react', 'react-dom', '@reach/router']
+    externals: ['react', 'react-dom', '@reach/router'],
+    externalsType: 'commonjs'
   };
 }
 
