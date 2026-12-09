@@ -35,6 +35,7 @@ dist
 
 size-plugin.json
 lerna-debug.log
+lerna-output.txt
 **/generated/**/*.js
 
 # Yarn
