@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.4.0-alpha.441 (2026-12-17)
+
+
+### Features
+
+* **documentation-framework:** add data-felt-scheme attribute for color scheme ([#5135](https://github.com/patternfly/patternfly-org/issues/5135)) ([72d2098](https://github.com/patternfly/patternfly-org/commit/72d2098f87b135e9dec227404fdf035b801da175))
+
+
+
+
+
 # 1.4.0-alpha.440 (2026-12-17)
 
 
