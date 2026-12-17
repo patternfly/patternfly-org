@@ -112,7 +112,14 @@ module.exports = (_env, argv) => {
         'client-styles': path.resolve(process.cwd(), 'patternfly-docs/patternfly-docs.css.js'),
         './routes-client': path.resolve(process.cwd(), 'patternfly-docs/patternfly-docs.routes.js'),
         './routes-generated': path.resolve(process.cwd(), 'patternfly-docs/generated/index.js'),
-        process: 'process/browser'
+        process: 'process/browser',
+        // pin React to a single instance: consumer repos may carry their own react/react-dom
+        // in node_modules, and a second copy crashes hooks (invalid hook call) in the docs app
+        react$: require.resolve('react'),
+        'react-dom$': require.resolve('react-dom'),
+        'react-dom/client$': require.resolve('react-dom/client'),
+        'react/jsx-runtime$': require.resolve('react/jsx-runtime'),
+        'react/jsx-dev-runtime$': require.resolve('react/jsx-dev-runtime')
       },
       modules: ['node_modules', ...module.paths],
       fallback: {

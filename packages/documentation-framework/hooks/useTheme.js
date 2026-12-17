@@ -144,7 +144,7 @@ class ThemeManager {
     // Resolve system modes against the media query, all other modes apply as stored
     const resolvedMode = storedMode === this.modes.SYSTEM ? this.resolve() : storedMode;
 
-    // Map the resolved mode to its data-felt-* attribute value (e.g. high-contrast, glass, compact, spacious)
+    // Map the resolved mode to its data-felt-* attribute value (e.g. high-contrast, glass, compact, spacious, light, dark)
     const attributeValue = this.modeAttributeValues[resolvedMode];
 
     if (attributeValue) {
@@ -259,7 +259,15 @@ const colorThemeManager = new ThemeManager({
   defaultMode: COLOR_MODES.SYSTEM,
   cssClass: 'pf-v6-theme-dark',
   classEnabledMode: COLOR_MODES.DARK,
-  mediaQueryString: '(prefers-color-scheme: dark)'
+  mediaQueryString: '(prefers-color-scheme: dark)',
+  attributeName: 'data-felt-scheme',
+  modeAttributeValues: {
+    [COLOR_MODES.LIGHT]: 'light',
+    [COLOR_MODES.DARK]: 'dark',
+    // In system mode, resolve() falls back to the default mode when the OS
+    // prefers light, so map it to its resolved light scheme
+    [COLOR_MODES.SYSTEM]: 'light'
+  }
 });
 
 const themeVariantManager = new ThemeManager({
