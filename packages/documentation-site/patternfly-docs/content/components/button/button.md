@@ -4,10 +4,59 @@ section: components
 ---
 
 import '../components.css';
+import { Button } from '@patternfly/react-core';
 
 ## Usage
 
-There are certain cases where specific buttons must be used within your UI.
+### Calls to action and primary buttons
+
+A call to action (CTA) highlights a next step, such as starting a trial, contacting sales, or exploring a service. Use a primary button for the main action in an application task, such as saving settings or creating a resource.
+
+Choose the treatment that matches the action’s purpose. CTAs can appear in marketing and product experiences.
+
+#### When to use a CTA
+
+Use a CTA to highlight a step that helps someone discover, evaluate, or begin using a product or service. Use the primary CTA variant sparingly to make the most important next step clear. For appearance and theme details, see [Call to action button](#call-to-action-button).
+
+#### When to use a primary button
+
+Use a primary button for the main action in a form, configuration flow, or other application task. Examples include saving your work, creating a resource, or continuing through a wizard.
+
+Choose the treatment based on the task, including when a form or tool appears on a marketing website. Use the danger treatment for destructive actions.
+
+#### Choose one primary action
+
+Avoid placing a CTA and a primary button on the same page. Choose one as the page’s primary action, and give alternatives less emphasis with secondary, tertiary, or link styles.
+
+When both are needed, give the main task clear priority. Do not present a CTA and a primary button as competing primary actions for the same task or decision.
+
+Review the whole visible page, including banners and mastheads. Actions in separate containers can still compete for attention.
+
+#### Examples
+
+* **Marketing page:** Emphasize **Start a trial** with a primary CTA. Give **Explore features** less emphasis.
+* **Product configuration:** Emphasize **Save changes** with a primary button. Give **Cancel** less emphasis.
+* **Product discovery:** Use a CTA to explore a service or start a trial within a product. Avoid adding a competing primary button to the page.
+* **Empty state:** Use a primary button to create or configure a resource. Choose the treatment based on the next step, rather than the label **Get started** alone.
+* **Product task with a promotion:** Keep the task’s main action primary. Reduce the promotion’s emphasis, move it, or show it at a more useful point.
+
+#### Match appearance to behavior
+
+Use links for navigation and buttons for actions, such as submitting a form or opening a dialog. Choose the correct element for the behavior, then apply its visual style.
+
+Reserve danger styling for destructive actions, such as deleting a resource. Use the CTA component’s own styling for CTAs.
+
+Ordinary text links can appear alongside a primary CTA.
+
+Make actions understandable through labels, placement, and supporting text, without relying on color alone.
+
+#### Check the complete experience
+
+Review all visible actions together, including when combining components from both systems. Check hover, focus, loading, and disabled states in the supported color schemes.
+
+When a promotion competes with an application task, reduce its emphasis, move it, or show it at a more useful point.
+
+### Buttons in wizards
 
 Follow these guidelines for buttons in wizards (shown in the image below):  
 
@@ -29,7 +78,7 @@ The following button styles, shown in order of visual hierarchy, can be used in 
 * [Tertiary button](#tertiary-button)
 * [Link button](#link-button)
 * [Icon button](#icon-button)
-* [Call To Action button](#call-to-action-button)
+* [Call to action button](#call-to-action-button)
 * [Progress button](#progress-button)
 
 <div class="ws-docs-content-img">
@@ -50,7 +99,7 @@ _Example of a danger button in a modal_
 
 ### Primary button ###
 
-A primary button is the most prominent button on a page, used for the most important call to action on a page. Try to limit primary buttons to one per page.
+A primary button emphasizes the main action in an application task. Try to limit primary buttons to one per page. For guidance on choosing between a primary button and a CTA, see [Calls to action and primary buttons](#calls-to-action-and-primary-buttons).
 
 _Example of a primary button inside a toolbar_
 
@@ -175,15 +224,19 @@ For example, this toolbar uses a kebab icon as an action button due to limited s
     <img src="./img/icon_button.png" alt="Example of kebab used as an icon button inside a toolbar" width="1159"/>
 </div>
 
-### Call To Action button ###
+### Call to action button ###
 
-Call To Action (CTA) buttons and links are used on websites to direct users to complete an action. For example, a product detail page could include a CTA button labeled 'Try it now,' which would guide users to a purchase page.
+The shape of the CTA follows the selected theme. Red Hat Design System (RHDS) provides a base theme with a rectangular CTA and squared-off corners, and a Project Felt theme with a pill-shaped CTA and fully rounded ends. PatternFly includes the pill-shaped CTA as part of its [Project Felt theme](/foundations-and-styles/theming#project-felt-theme).
 
-<div class="ws-docs-content-img">
-    <img src="./img/CTAs.png" alt="Images of all CTA types" width="708"/>
+**Primary CTA example**
+
+This example follows the site's selected theme. Select **Project Felt** in the masthead theme switcher to see the pill-shaped CTA with fully rounded ends.
+
+<div>
+    <Button component="a" href="/get-started/design" variant="primary" size="lg">Explore PatternFly</Button>
 </div>
 
-Call To Actions have similar variants to regular buttons (although they have a larger padding), and follow the same visual hierarchy. However, CTA buttons are used only to indicate a desired next step, whereas other button types may also be used to link to additional information or actions. Call To Actions should be used sparingly (ideally one per page, or a primary and secondary CTA).
+For guidance on purpose, placement, and page hierarchy, see [Calls to action and primary buttons](#calls-to-action-and-primary-buttons). For implementation examples, see [Call to action (CTA) buttons](/components/button#call-to-action-cta-buttons).
 
 ### Progress button ###
 

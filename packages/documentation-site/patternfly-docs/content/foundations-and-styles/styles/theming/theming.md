@@ -33,6 +33,8 @@ Project Felt is part of a broader, long-term effort to create a more seamless ex
 
 Because Project Felt is built on our design token system, you can adopt it without breaking changes. To enable it, add `.pf-v6-theme-felt` to your application's `<html>` tag. You can preview it alongside our other theming options on PatternFly.org via the masthead theme switcher.
 
+PatternFly includes the pill-shaped call to action (CTA) as part of its Project Felt theme. CTAs can appear in marketing and product experiences. For guidance on choosing CTAs and primary buttons and avoiding competing primary actions on the same page, see the [button usage guidelines](/components/button/design-guidelines#calls-to-action-and-primary-buttons).
+
 ### Custom themes 
 
 To branch off of our themes and create your own, you can identify the design tokens you'd like to adjust on our [all tokens page](/foundations-and-styles/design-tokens/all-design-tokens) and provide new values to use within your application. 
