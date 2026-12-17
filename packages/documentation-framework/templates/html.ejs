@@ -11,6 +11,9 @@
           if (mode === 'dark') {
             document.documentElement.classList.add('pf-v6-theme-dark');
           }
+          if (mode === 'light' || mode === 'dark') {
+            document.documentElement.setAttribute('data-felt-scheme', mode);
+          }
         } catch (e) {}
       }
     </script>
