@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.4.0-alpha.440 (2026-12-17)
+
+
+### Bug Fixes
+
+* **docs:** Update menu toggle a11y docs with dynamic label, aria-invalid and aria-autocomplete ([#5129](https://github.com/patternfly/patternfly-org/issues/5129)) ([7447d37](https://github.com/patternfly/patternfly-org/commit/7447d375668a2214f1303745f29afaf065d941df))
+
+
+
+
+
 # 1.4.0-alpha.439 (2026-12-10)
 
 **Note:** Version bump only for package @patternfly/ast-helpers
